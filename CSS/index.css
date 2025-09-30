@@ -1,0 +1,400 @@
+body {
+  padding: 0;
+  margin: 0;
+  background: black;
+  color: white;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 50px;
+  background-color: rgba(255, 255, 255, 0.374);
+  backdrop-filter: blur(10px);
+  height: 50px;
+  position: relative;
+  z-index: 100;
+}
+
+header h1 {
+  font-size: 40px;
+}
+
+.search-bar {
+  display: flex;
+  align-items: center;
+}
+
+.search-bar img {
+  width: 20px;
+  background-color: lightgray;
+  padding: 5px 10px;
+  margin-right: -1px;
+  border-top-left-radius: 10px;
+  border-bottom-left-radius: 10px;
+}
+
+.search-bar input {
+  border: none;
+  outline: none;
+  padding: 7.5px 30px;
+  border-top-right-radius: 10px;
+  border-bottom-right-radius: 10px;
+  background-color: lightgray;
+}
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  width: 410px;
+}
+
+nav a {
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 20px;
+  text-shadow: 0 0 15px rgba(0, 0, 0, 0.879);
+  padding: 0 10px;
+  color: lightgray;
+  transition: 0.5s;
+}
+
+nav a:hover {
+  color: rgba(255, 0, 0, 0.543);
+  text-shadow: 0 0 15px rgba(0, 0, 0, 0.749);
+}
+
+/*CAROUSEL*/
+.carousel {
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  position: relative;
+  margin-top: -50px;
+}
+
+.carousel .list .item {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+}
+
+.carousel .list .item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  mix-blend-mode: lighten;
+}
+
+.content {
+  position: absolute;
+  top: 10%;
+  width: 1140px;
+  max-width: 80%;
+  left: 50%;
+  transform: translateX(-50%);
+  padding-right: 30%;
+  box-sizing: border-box;
+  text-shadow: 0 0 15px rgba(0, 0, 0, 0.785);
+}
+
+.content h1 {
+  font-weight: bold;
+  text-wrap: nowrap;
+  font-size: 50px;
+}
+
+.details {
+  text-wrap: nowrap;
+  margin-bottom: -15px;
+  display: flex;
+}
+
+.details p {
+  border-right: 2px solid whitesmoke;
+  font-size: 25px;
+  padding: 0 10px;
+  color: gold;
+  font-weight: bold;
+}
+
+.details p:last-child {
+  border: none;
+}
+
+.content h4 {
+  max-width: 400px;
+  font-size: 17px;
+  line-height: 25px;
+  margin: 40px 0;
+}
+
+.carousel .buttons {
+  display: flex;
+}
+
+.download-btn {
+  width: 150px;
+  padding: 12px 0;
+  font-weight: bold;
+  border: none;
+  background-color: gold;
+  color: black;
+  border-radius: 20px;
+  margin-right: 10px;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.557);
+  transition: 0.4s;
+  cursor: pointer;
+}
+
+.trailer-btn {
+  width: 150px;
+  padding: 12px 0;
+  font-weight: bold;
+  border: none;
+  background-color: white;
+  color: black;
+  border-radius: 20px;
+  margin-right: 10px;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.557);
+  transition: 0.4s;
+  cursor: pointer;
+}
+
+.buttons button:hover {
+  opacity: 0.7;
+  box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.868);
+}
+
+.vidbox {
+  border: 2px solid gold;
+  width: 230px;
+  height: 130px;
+  border-radius: 10px;
+  margin-top: 50px;
+  overflow: hidden;
+  box-shadow: 0 0 17px rgba(0, 0, 0, 0.484);
+}
+
+.vidbox video {
+  width: 230px;
+  height: 130px;
+}
+
+/*THUMBNAILS*/
+.thumbnails {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  width: max-content;
+  z-index: 100;
+  display: flex;
+  gap: 20px;
+}
+
+.thumbnails .item {
+  width: 150px;
+  height: 220px;
+  flex-shrink: 0;
+  position: relative;
+}
+
+.thumbnails .item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50px;
+  mix-blend-mode: lighten;
+}
+
+.thumbnails .item .thumb-content {
+  position: absolute;
+  bottom: 10px;
+  left: 40px;
+  right: 10px;
+}
+
+/*ARROWS*/
+.arrows {
+  position: absolute;
+  top: 80%;
+  right: 42%;
+  z-index: 100;
+  max-width: 30%;
+  width: 300px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.arrows button {
+  width: 50px;
+  height: 50px;
+  border-radius: 50px;
+  border: none;
+  color: black;
+  cursor: pointer;
+  font-size: 25px;
+  font-weight: bold;
+  background-color: rgba(211, 211, 211, 0.5);
+  transition: 0.5s;
+}
+
+.arrows button:hover {
+  background-color: rgba(255, 217, 0, 0.505);
+}
+
+/*ANIMATIONS*/
+.carousel .list .item:nth-child(1) {
+  z-index: 1;
+}
+
+.carousel .list .item:nth-child(1) .content {
+  filter: blur(20px);
+  opacity: 0;
+  animation: showContent 0.5s 1s linear 1 forwards;
+}
+
+@keyframes showContent {
+  to {
+    filter: blur(0);
+    opacity: 1;
+  }
+}
+
+/*ANIMATION FOR WHEN NEXT BUTTON IS CLICKED*/
+.carousel .next .list .item:nth-child(1) img {
+  width: 150px;
+  height: 220px;
+  position: absolute;
+  bottom: 50px;
+  left: 50%;
+  border-radius: 100%;
+  animation: showImage 0.5s linear 1 forwards ease-in;
+}
+
+@keyframes showImage {
+  to {
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 0;
+  }
+}
+
+.carousel .next .thumbnails {
+  animation: effectNext 0.5s linear 1 forwards;
+}
+
+@keyframes effectNext {
+  from {
+    transform: translateX(150px);
+  }
+}
+
+/*PREVIOUS BUTTON*/
+.carousel .prev .list .item:nth-child(2) {
+  z-index: 200;
+}
+
+.carousel .prev .list .item:nth-child(2) img {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  animation: outFrame 0.5s linear 1 forwards ease-out;
+}
+
+@keyframes outFrame {
+  to {
+    width: 150px;
+    height: 220px;
+    bottom: 50px;
+    left: 50%;
+    border-radius: 50px;
+  }
+}
+
+.carousel .prev .list .item:nth-child(2) .content {
+  animation: contentOut 1.5s linear 1 forwards;
+}
+
+@keyframes contentOut {
+  to {
+    filter: blur(20px);
+    opacity: 0;
+  }
+}
+
+.carousel .next .arrows button .carousel .prev .arrows button {
+  pointer-events: none;
+}
+
+/*ANIMATION TIME*/
+.carousel .time {
+  position: absolute;
+  z-index: 999;
+  width: 0;
+  height: 5px;
+  background-color: #ff0040;
+  left: 0;
+  top: 0;
+}
+
+.carousel .next .time .carousel .prev .time {
+  animation: runningTime 2s linear 1 forwards;
+}
+
+@keyframes runningTime {
+  from {
+    width: 100%;
+  }
+  to {
+    width: 0%;
+  }
+}
+
+@media screen and (max-width: 900px) {
+  .carousel .list .item .content {
+    padding: 0;
+  }
+
+  .carousel .list .item .content h1 {
+    font-size: 50px;
+  }
+
+  .details p {
+    font-size: 17px;
+  }
+  .content h4 {
+    margin: 10px 0;
+  }
+
+  nav {
+    display: none;
+  }
+
+  .vidbox {
+    margin-top: 15px;
+  }
+
+  header {
+    padding: 0 10px;
+  }
+
+  .content {
+    top: 10%;
+  }
+
+  .thumbnails {
+    top: 75%;
+  }
+  .arrows {
+    left: 15%;
+  }
+}
