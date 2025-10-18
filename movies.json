@@ -1,0 +1,69 @@
+[
+  {
+    "title": "Squid Game",
+    "year": "2021",
+    "genre": "Drama, Action",
+    "rating": "8.0/10",
+    "image": "./image/1.png",
+    "season": "2 Seasons",
+    "description": "Hundreds of cash-strapped players accept a strange invitation to compete in children games. A tempting prize awaits, but with deadly high stakes.",
+    "trailerUrl": "video/squid game.mp4",
+    "externalUrl": "https://www.imdb.com/title/tt10919420/"
+  },
+  {
+    "title": "One Piece",
+    "year": "1999",
+    "genre": "anime, Action, Adventure",
+    "rating": "8.8/10",
+    "image": "./image/2.png",
+    "season": "21 Seasons",
+    "description": "Rubber-bodied dreamer Monkey D. Luffy gathers an eclectic pirate crew and braves the perilous Grand Line, battling tyrants and monsters to claim the legendary \"One Piece\" and become King of the Pirates.",
+    "trailerUrl": "https://www.imdb.com/video/vi1913960985/?playlistId=tt0388629&ref_=ext_shr_lnk",
+    "externalUrl": "https://www.imdb.com/title/tt0388629/",
+    "trailerType": "external"
+  },
+  {
+    "title": "Game Of Thrones",
+    "year": "2011",
+    "genre": "Drama, Action",
+    "rating": "9.2/10",
+    "image": "./image/3.jpg",
+    "season": "8 Seasons",
+    "description": "Nine noble families fight for control over the lands of Westeros, while an ancient enemy returns after being dormant for millennia.",
+    "trailerUrl": "video/squid game.mp4",
+    "externalUrl": "https://www.imdb.com/title/tt0944947/"
+  },
+  {
+    "title": "Demon Slayer",
+    "year": "2019",
+    "genre": "anime, Action",
+    "rating": "9.0/10",
+    "image": "./image/4.png",
+    "season": "4 Seasons",
+    "description": " A family is attacked by demons and only two members survive - Tanjiro and his sister Nezuko, who is turning into a demon slowly. Tanjiro sets out to become a demon slayer to avenge his family and cure his sister.",
+    "trailerUrl": "video/squid game.mp4",
+    "externalUrl": "https://www.imdb.com/title/tt9335498/"
+  },
+  {
+    "title": "House Of Dragon",
+    "year": "2022",
+    "genre": "Fantasy, Action",
+    "rating": "9.2/10",
+    "image": "./image/5.png",
+    "season": "4 Seasons",
+    "description": "An internal succession war within House Targaryen at the height of its power, 172 years before the birth of Daenerys Targaryen.",
+    "trailerUrl": "video/squid game.mp4",
+    "externalUrl": "https://www.imdb.com/title/tt11198330/"
+  },
+  {
+    "title": "Jujutsu Kaisen",
+    "year": "2021",
+    "genre": "anime, Action",
+    "rating": "8.5/10",
+    "image": "./image/6.png",
+    "season": "2 Seasons",
+    "description": "A boy swallows a cursed talisman - the finger of a demon - and becomes cursed himself. He enters a shaman school to be able to locate the other body parts of the demon and thus exorcise himself.",
+    "trailerUrl": "video/squid game.mp4",
+    "externalUrl": "https://www.imdb.com/title/tt12343534/"
+  }
+]

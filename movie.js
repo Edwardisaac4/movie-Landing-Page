@@ -1,69 +1,199 @@
-// Array for the updating of content dynamically
-const movieDataArray = [
-  {
-    title: 'Squid Game',
-    year: '2021',
-    genre: 'Drama, Action',
-    rating: '8.0/10',
-    Image: './image/1.png',
-    season: '2 Seasons',
-    description:
-      'Hundreds of cash-strapped players accept a strange invitation to compete in children games. A tempting prize awaits, but with deadly high stakes.',
-  },
-  {
-    title: 'One Piece',
-    year: '1999',
-    genre: 'Action, Adventure',
-    rating: '8.8/10',
-    Image: './image/2.png',
-    season: '21 Seasons',
-    description:
-      'Rubber-bodied dreamer Monkey D. Luffy gathers an eclectic pirate crew and braves the perilous Grand Line, battling tyrants and monsters to claim the legendary "One Piece" and become King of the Pirates.',
-  },
-  {
-    title: 'Game Of Thrones',
-    year: '2011',
-    genre: 'Drama, Action',
-    rating: '9.2/10',
-    Image: './image/3.jpg',
-    season: '8 Seasons',
-    description:
-      'Nine noble families fight for control over the lands of Westeros, while an ancient enemy returns after being dormant for millennia.',
-  },
-  {
-    title: 'Demon Slayer',
-    year: '2019',
-    genre: 'anime, Action',
-    rating: '9.0/10',
-    Image: './image/4.png',
-    season: '4 Seasons',
-    description:
-      ' A family is attacked by demons and only two members survive - Tanjiro and his sister Nezuko, who is turning into a demon slowly. Tanjiro sets out to become a demon slayer to avenge his family and cure his sister.',
-  },
-  {
-    title: 'House Of Dragon',
-    year: '2022',
-    genre: 'Fantasy, Action',
-    rating: '9.2/10',
-    Image: './image/5.png',
-    season: '4 Seasons',
-    description:
-      'An internal succession war within House Targaryen at the height of its power, 172 years before the birth of Daenerys Targaryen.',
-  },
-  {
-    title: 'Jujutsu Kaisen',
-    year: '2021',
-    genre: 'anime, Action',
-    rating: '8.5/10',
-    Image: './image/6.png',
-    season: '2 Seasons',
-    description:
-      'A boy swallows a cursed talisman - the finger of a demon - and becomes cursed himself. He enters a shaman school to be able to locate the other body parts of the demon and thus exorcise himself.',
-  },
-];
-
 // Wait for DOM to be fully loaded
-document.addEventListener('DOMContentLoaded', function () {
+document.addEventListener('DOMContentLoaded', async function () {
+  const loader = document.getElementById('loader');
+  if (loader) loader.classList.add('active'); // Show loader
+
+  // --- GLOBAL STATE ---
+  let allMovies = []; // This will hold all movies fetched from the JSON file
+
+  // --- FETCH MOVIE DATA ---
+  try {
+    const response = await fetch('movies.json');
+    if (!response.ok) {
+      throw new Error(`HTTP error! status: ${response.status}`);
+    }
+    allMovies = await response.json();
+  } catch (error) {
+    console.error('Could not fetch movie data:', error);
+    // Optionally, display an error message to the user on the page
+    return; // Stop execution if data fails to load
+  } finally {
+    if (loader) loader.classList.remove('active'); // Hide loader
+  }
+
+  const listDom = document.querySelector('.carousel .list');
+  const thumbnailsDom = document.querySelector('.carousel .thumbnails');
+  const searchInput = document.getElementById('search-input');
+  const homeLink = document.getElementById('home-link');
+  const animesLink = document.getElementById('animes-link');
+  const seriesLink = document.getElementById('series-link');
+
+  // --- REUSABLE RENDER FUNCTION ---
+  function renderCarousel(movieList) {
+    // Clear existing items
+    listDom.innerHTML = '';
+    thumbnailsDom.innerHTML = '';
+
+    if (movieList.length === 0) {
+        listDom.innerHTML = '<div class="empty-state"><h1>No movies found.</h1><p>Try clearing your search.</p></div>';
+        resetCarouselState();
+        return;
+    }
+
+    movieList.forEach((movie) => {
+      // Create main list item
+      const listItem = document.createElement('div');
+      listItem.className = 'item';
+      listItem.innerHTML = `
+        <img src="${movie.image}" alt="Poster for ${movie.title}">
+        <div class="content">
+            <h1>${movie.title}</h1>
+            <div class="details">
+                <p>${movie.year}</p>
+                <p>${movie.genre}</p>
+                <p>${movie.rating}</p>
+                <p>${movie.season}</p>
+            </div>
+            <h4>${movie.description}</h4>
+            <div class="buttons">
+                <button class="download-btn">Download</button>
+                <button class="trailer-btn">Watch Trailer</button>
+                <a href="${movie.externalUrl}" target="_blank" class="more-info-btn">More Info</a>
+            </div>
+            <div class="vidbox">
+                <!-- Video source can also be dynamic if added to movieDataArray -->
+                <video src="video/squid game.mp4" controls type="video/mp4"></video>
+            </div>
+        </div>
+      `;
+      listDom.appendChild(listItem);
+
+      // Create thumbnail item
+      const thumbnailItem = document.createElement('div');
+      thumbnailItem.className = 'item';
+      thumbnailItem.innerHTML = `
+        <img src="${movie.image}" alt="Thumbnail for ${movie.title}">
+        <div class="thumb-content">
+            <div class="title">${movie.title}</div>
+        </div>
+      `;
+      thumbnailsDom.appendChild(thumbnailItem);
+    });
+
+    // Add listeners to the newly created trailer buttons
+    initializeTrailerButtons(movieList);
+  }
+  function openModal(trailerUrl) {
+    if (modal && modalVideo) {
+      modalVideo.src = trailerUrl;
+      modal.classList.add('active');
+      modalVideo.focus(); // Set initial focus on the video player
+    }
+  }
+
+  function closeModal() {
+    if (modal && modalVideo) {
+      modal.classList.remove('active');
+      modalVideo.pause(); // Stop video playback
+      modalVideo.src = ''; // Clear the source
+    }
+  }
+
+  function initializeTrailerButtons(movieList) {
+    document.querySelectorAll('.trailer-btn').forEach((button, index) => {
+      button.addEventListener('click', () => {
+        const movie = movieList[index];
+        if (movie) {
+          if (movie.trailerType === 'external') {
+            window.open(movie.trailerUrl, '_blank');
+          } else {
+            openModal(movie.trailerUrl);
+          }
+        }
+      });
+    });
+  }
+
+  // --- INITIALIZE PAGE ---
+  renderCarousel(allMovies);
+
+  // --- NAVIGATION LOGIC ---
+  const navLinks = [homeLink, animesLink, seriesLink];
+  function setActiveLink(activeLink) {
+    navLinks.forEach(link => {
+      if (link) {
+        link.classList.toggle('active-link', link === activeLink);
+      }
+    });
+  }
+
+  // --- NAVIGATION LOGIC ---
+  if (homeLink) {
+    homeLink.addEventListener('click', (e) => {
+      e.preventDefault(); // Prevent link from jumping to top of page
+      renderCarousel(allMovies);
+      setActiveLink(homeLink);
+    });
+  }
+  if (animesLink) {
+    animesLink.addEventListener('click', (e) => {
+      e.preventDefault();
+      const animeMovies = allMovies.filter(movie => movie.genre.toLowerCase().includes('anime'));
+      renderCarousel(animeMovies);
+      setActiveLink(animesLink);
+    });
+  }
+  // Note: All current data items are series. This filter will show all items.
+  if (seriesLink) seriesLink.addEventListener('click', (e) => { e.preventDefault(); renderCarousel(allMovies); setActiveLink(seriesLink); });
+  setActiveLink(homeLink); // Set Home as active on initial load
+
+  // --- SEARCH LOGIC ---
+  if (searchInput) {
+    searchInput.addEventListener('input', (e) => {
+      const searchTerm = e.target.value.toLowerCase();
+      const filteredMovies = allMovies.filter((movie) =>
+        movie.title.toLowerCase().includes(searchTerm)
+      );
+      renderCarousel(filteredMovies);
+      // After rendering, we need to reset the carousel's animation state
+      setActiveLink(null); // Remove active state during search
+      resetCarouselState();
+    });
+  }
+
+  // --- TRAILER MODAL LOGIC ---
+  const modal = document.getElementById('trailer-modal');
+  const modalVideo = document.getElementById('modal-video');
+  const closeModalBtn = document.getElementById('close-modal-btn');
+
+  if (closeModalBtn) closeModalBtn.addEventListener('click', closeModal);
+  if (modal) modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); }); // Close if clicking on background
+  
+  // --- ACCESSIBILITY: MODAL FOCUS TRAPPING ---
+  if (modal) {
+    modal.addEventListener('keydown', (e) => {
+      if (e.key !== 'Tab') return;
+
+      // Get all focusable elements inside the modal
+      const focusableElements = modal.querySelectorAll('video, button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
+      const firstElement = focusableElements[0];
+      const lastElement = focusableElements[focusableElements.length - 1];
+
+      // If shift + tab is pressed and focus is on the first element, move focus to the last
+      if (e.shiftKey) {
+        if (document.activeElement === firstElement) {
+          lastElement.focus();
+          e.preventDefault();
+        }
+      } else { // If tab is pressed and focus is on the last element, move focus to the first
+        if (document.activeElement === lastElement) {
+          firstElement.focus();
+          e.preventDefault();
+        }
+      }
+    });
+  }
+
   // Items for the animation
   const nextDom = document.getElementById('next');
   const prevDom = document.getElementById('prev');
@@ -84,16 +214,26 @@ document.addEventListener('DOMContentLoaded', function () {
     return;
   }
 
-  const thumbnailItemDom = thumbnailBorderDom.querySelectorAll('.item');
   const timerDom = carousel.querySelector('.time');
 
-  // Only proceed if we have thumbnails
-  if (thumbnailItemDom.length > 0) {
-    thumbnailBorderDom.appendChild(thumbnailItemDom[0]);
+  function resetCarouselState() {
+    // This function resets the carousel to its initial visual state after a search
+    if (thumbnailBorderDom.firstChild) {
+        // Move all but the first thumbnail back to the end
+        Array.from(thumbnailBorderDom.children).slice(1).forEach(node => thumbnailBorderDom.appendChild(node));
+    }
+    const thumbnailItemDom = thumbnailBorderDom.querySelectorAll('.item');
+    if (thumbnailItemDom.length > 0) {
+      thumbnailBorderDom.appendChild(thumbnailItemDom[0]);
+    }
+    // Ensure any animation classes are removed
+    carousel.classList.remove('next', 'prev');
   }
 
   let runTime = 2000;
   let runTimeOut;
+
+  resetCarouselState(); // Initial setup
 
   function showSlider(type) {
     const sliderItems = sliderDom.querySelectorAll('.item');
@@ -138,65 +278,6 @@ document.addEventListener('DOMContentLoaded', function () {
   } else {
     console.warn('Previous button not found');
   }
-
-  // Dynamic updating of movie data
-  function updateCarouselContent() {
-    // Gets all carousel items
-    const listItems = document.querySelectorAll('.carousel .list .item');
-    // Gets all thumbnail items
-    const thumbnailItems = document.querySelectorAll(
-      '.carousel .thumbnails .item'
-    );
-
-    // Check if we have items to update
-    if (listItems.length === 0) {
-      console.error('No list items found to update');
-      return;
-    }
-
-    if (thumbnailItems.length === 0) {
-      console.error('No thumbnail items found to update');
-      return;
-    }
-
-    // Loops through the data
-    movieDataArray.forEach((movie, index) => {
-      if (index >= listItems.length) return; // Doesn't go past our items
-
-      // Update main list
-      const listItem = listItems[index];
-      const listImg = listItem.querySelector('img');
-      const listTitle = listItem.querySelector('.content h1');
-      const listDescription = listItem.querySelector('.content h4');
-
-      // Check if elements exist before updating
-      if (listImg) listImg.src = movie.Image;
-      if (listTitle) listTitle.textContent = movie.title;
-      if (listDescription) listDescription.textContent = movie.description;
-
-      // Update details
-      const detailsSpans = listItem.querySelectorAll('.details');
-      if (detailsSpans.length >= 4) {
-        detailsSpans[0].textContent = movie.year; // Movie year
-        detailsSpans[1].textContent = movie.genre; // Movie genre
-        detailsSpans[2].textContent = movie.rating; // Movie rating
-        detailsSpans[3].textContent = movie.season; // Movie seasons
-      }
-
-      // Update thumbnail (only if thumbnail exists at this index)
-      if (index < thumbnailItems.length) {
-        const thumbnailItem = thumbnailItems[index];
-        const thumbImg = thumbnailItem.querySelector('img');
-        const thumbTitle = thumbnailItem.querySelector('.title');
-
-        if (thumbImg) thumbImg.src = movie.Image;
-        if (thumbTitle) thumbTitle.textContent = movie.title;
-      }
-    });
-  }
-
-  // Call the update function
-  updateCarouselContent();
 
   // Auto-advance carousel (optional)
   let autoRunTime;

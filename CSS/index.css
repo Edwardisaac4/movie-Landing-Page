@@ -1,8 +1,19 @@
+:root {
+  --primary-color: gold;
+  --secondary-color: #ff0040;
+  --text-color: white;
+  --text-light: lightgray;
+  --bg-color: black;
+  --header-bg: rgba(255, 255, 255, 0.374);
+  --button-radius: 20px;
+  --thumbnail-radius: 50px;
+}
+
 body {
   padding: 0;
   margin: 0;
-  background: black;
-  color: white;
+  background: var(--bg-color);
+  color: var(--text-color);
 }
 
 header {
@@ -10,7 +21,7 @@ header {
   justify-content: space-between;
   align-items: center;
   padding: 0 50px;
-  background-color: rgba(255, 255, 255, 0.374);
+  background-color: var(--header-bg);
   backdrop-filter: blur(10px);
   height: 50px;
   position: relative;
@@ -28,7 +39,7 @@ header h1 {
 
 .search-bar img {
   width: 20px;
-  background-color: lightgray;
+  background-color: var(--text-light);
   padding: 5px 10px;
   margin-right: -1px;
   border-top-left-radius: 10px;
@@ -41,7 +52,7 @@ header h1 {
   padding: 7.5px 30px;
   border-top-right-radius: 10px;
   border-bottom-right-radius: 10px;
-  background-color: lightgray;
+  background-color: var(--text-light);
 }
 
 nav {
@@ -56,13 +67,18 @@ nav a {
   font-size: 20px;
   text-shadow: 0 0 15px rgba(0, 0, 0, 0.879);
   padding: 0 10px;
-  color: lightgray;
+  color: var(--text-light);
   transition: 0.5s;
 }
 
 nav a:hover {
-  color: rgba(255, 0, 0, 0.543);
+  color: var(--secondary-color);
   text-shadow: 0 0 15px rgba(0, 0, 0, 0.749);
+}
+
+nav a.active-link {
+  color: var(--text-color);
+  text-shadow: 0 0 5px var(--secondary-color);
 }
 
 /*CAROUSEL*/
@@ -82,6 +98,8 @@ nav a:hover {
   left: 0;
   right: 0;
   bottom: 0;
+  opacity: 0;
+  transition: opacity 0.5s ease-in-out;
 }
 
 .carousel .list .item img {
@@ -119,7 +137,7 @@ nav a:hover {
   border-right: 2px solid whitesmoke;
   font-size: 25px;
   padding: 0 10px;
-  color: gold;
+  color: var(--primary-color);
   font-weight: bold;
 }
 
@@ -134,7 +152,7 @@ nav a:hover {
   margin: 40px 0;
 }
 
-.carousel .buttons {
+.carousel .list .item .buttons {
   display: flex;
 }
 
@@ -143,9 +161,9 @@ nav a:hover {
   padding: 12px 0;
   font-weight: bold;
   border: none;
-  background-color: gold;
-  color: black;
-  border-radius: 20px;
+  background-color: var(--primary-color);
+  color: var(--bg-color);
+  border-radius: var(--button-radius);
   margin-right: 10px;
   box-shadow: 0 0 15px rgba(0, 0, 0, 0.557);
   transition: 0.4s;
@@ -157,22 +175,33 @@ nav a:hover {
   padding: 12px 0;
   font-weight: bold;
   border: none;
-  background-color: white;
-  color: black;
-  border-radius: 20px;
+  background-color: var(--text-color);
+  color: var(--bg-color);
+  border-radius: var(--button-radius);
   margin-right: 10px;
   box-shadow: 0 0 15px rgba(0, 0, 0, 0.557);
   transition: 0.4s;
   cursor: pointer;
 }
 
-.buttons button:hover {
-  opacity: 0.7;
-  box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.868);
+.more-info-btn {
+  width: 150px;
+  padding: 12px 0;
+  font-weight: bold;
+  border: 1px solid var(--text-color);
+  background-color: rgba(255, 255, 255, 0.2);
+  color: var(--text-color);
+  border-radius: var(--button-radius);
+  margin-right: 10px;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.557);
+  transition: 0.4s;
+  cursor: pointer;
+  text-align: center;
+  text-decoration: none;
 }
 
 .vidbox {
-  border: 2px solid gold;
+  border: 2px solid var(--primary-color);
   width: 230px;
   height: 130px;
   border-radius: 10px;
@@ -208,7 +237,7 @@ nav a:hover {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  border-radius: 50px;
+  border-radius: var(--thumbnail-radius);
   mix-blend-mode: lighten;
 }
 
@@ -236,8 +265,8 @@ nav a:hover {
   width: 50px;
   height: 50px;
   border-radius: 50px;
-  border: none;
-  color: black;
+  border: none; 
+  color: var(--bg-color);
   cursor: pointer;
   font-size: 25px;
   font-weight: bold;
@@ -246,24 +275,53 @@ nav a:hover {
 }
 
 .arrows button:hover {
-  background-color: rgba(255, 217, 0, 0.505);
+  background-color: rgba(255, 217, 0, 0.505); /* gold with alpha */
 }
 
 /*ANIMATIONS*/
 .carousel .list .item:nth-child(1) {
   z-index: 1;
+  opacity: 1;
 }
 
-.carousel .list .item:nth-child(1) .content {
+.carousel .list .item:nth-child(1) img {
+  opacity: 0;
+  filter: brightness(0.5);
+  animation: showImageBg 0.7s 0.5s ease-out 1 forwards;
+}
+
+.carousel .list .item:nth-child(1) .content > * {
   filter: blur(20px);
   opacity: 0;
-  animation: showContent 0.5s 1s linear 1 forwards;
+  transform: translateY(30px); /* Add a slight upward movement */
+  animation: showContent 0.5s 0.7s ease-out 1 forwards;
+}
+
+/* Stagger the animation for each element */
+.carousel .list .item:nth-child(1) .details {
+  animation-delay: 0.9s;
+}
+
+.carousel .list .item:nth-child(1) h4 {
+  animation-delay: 1.1s;
+}
+
+.carousel .list .item:nth-child(1) .buttons {
+  animation-delay: 1.3s;
 }
 
 @keyframes showContent {
   to {
     filter: blur(0);
     opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes showImageBg {
+  to {
+    opacity: 1;
+    filter: brightness(1);
   }
 }
 
@@ -316,7 +374,7 @@ nav a:hover {
     height: 220px;
     bottom: 50px;
     left: 50%;
-    border-radius: 50px;
+    border-radius: var(--thumbnail-radius);
   }
 }
 
@@ -341,7 +399,7 @@ nav a:hover {
   z-index: 999;
   width: 0;
   height: 5px;
-  background-color: #ff0040;
+  background-color: var(--secondary-color);
   left: 0;
   top: 0;
 }
@@ -359,42 +417,136 @@ nav a:hover {
   }
 }
 
+/* MODAL STYLES */
+.modal {
+  display: none; /* Hidden by default */
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background-color: rgba(0, 0, 0, 0.8);
+  justify-content: center;
+  align-items: center;
+}
+
+.modal.active {
+  display: flex; /* Shown when active */
+}
+
+.modal-content {
+  position: relative;
+  background-color: #141414;
+  padding: 20px;
+  border: 1px solid #888;
+  width: 80%;
+  max-width: 900px;
+  box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+}
+
+.modal-content video {
+  width: 100%;
+}
+
+.close-btn {
+  color: #aaa;
+  position: absolute;
+  top: -10px;
+  right: 5px;
+  font-size: 38px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.carousel .list .item .buttons button:hover,
+.carousel .list .item .buttons a:hover {
+  opacity: 0.7;
+  box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.868);
+}
+
+/* LOADER/SPINNER STYLES */
+.loader {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 1001; /* Above everything else */
+  width: 50px;
+  height: 50px;
+  border: 5px solid #f3f3f3;
+  border-radius: 50%;
+  border-top: 5px solid var(--secondary-color);
+  animation: spin 1s linear infinite;
+  display: none; /* Hidden by default */
+}
+
+.loader.active {
+  display: block;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+
 @media screen and (max-width: 900px) {
   .carousel .list .item .content {
-    padding: 0;
+    padding-right: 0;
+    width: 90%; /* Use more of the screen width */
   }
 
   .carousel .list .item .content h1 {
-    font-size: 50px;
+    font-size: 40px; /* Reduce font size for smaller screens */
   }
 
   .details p {
     font-size: 17px;
   }
+
+  .details {
+    flex-wrap: wrap; /* Allow details to wrap onto the next line */
+    text-wrap: wrap;
+  }
+
   .content h4 {
     margin: 10px 0;
+    max-width: 100%; /* Allow description to use full width */
+  }
+
+  .carousel .list .item .buttons {
+    flex-direction: column; /* Stack buttons vertically */
+    gap: 10px;
   }
 
   nav {
-    display: none;
+    display: none; /* Hide navigation links */
   }
 
   .vidbox {
     margin-top: 15px;
+    width: 200px; /* Slightly smaller video preview */
+    height: 112px;
   }
 
   header {
     padding: 0 10px;
   }
 
-  .content {
-    top: 10%;
+  .thumbnails {
+    display: none; /* Hide thumbnails on mobile to save space */
   }
 
-  .thumbnails {
-    top: 75%;
-  }
   .arrows {
-    left: 15%;
+    top: auto; /* Unset top position */
+    bottom: 20px; /* Position at the bottom */
+    left: 0;
+    width: 100%;
+    max-width: 100%;
+    padding: 0 20px;
+    box-sizing: border-box;
+    justify-content: space-between; /* Space arrows out */
   }
 }
