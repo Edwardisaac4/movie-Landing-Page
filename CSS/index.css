@@ -123,12 +123,10 @@ nav a.active-link {
 
 .content h1 {
   font-weight: bold;
-  text-wrap: nowrap;
   font-size: 50px;
 }
 
 .details {
-  text-wrap: nowrap;
   margin-bottom: -15px;
   display: flex;
 }
@@ -493,12 +491,18 @@ nav a.active-link {
 
 
 @media screen and (max-width: 900px) {
+  .content {
+    padding-right: 0; /* Remove large desktop padding */
+    width: 90%; /* Ensure content fits within the screen */
+  }
+
   .carousel .list .item .content {
     padding-right: 0;
     width: 90%; /* Use more of the screen width */
   }
 
   .carousel .list .item .content h1 {
+    text-wrap: wrap; /* Allow title to wrap */
     font-size: 40px; /* Reduce font size for smaller screens */
   }
 
@@ -536,17 +540,22 @@ nav a.active-link {
   }
 
   .thumbnails {
-    display: none; /* Hide thumbnails on mobile to save space */
+    /* Make thumbnails a scrollable row on mobile */
+    width: 100%;
+    left: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 0 10px;
+    box-sizing: border-box;
+    -webkit-overflow-scrolling: touch; /* Smooth scrolling on iOS */
   }
 
   .arrows {
     top: auto; /* Unset top position */
     bottom: 20px; /* Position at the bottom */
-    left: 0;
-    width: 100%;
-    max-width: 100%;
-    padding: 0 20px;
-    box-sizing: border-box;
-    justify-content: space-between; /* Space arrows out */
+    left: 50%;
+    transform: translateX(-50%);
+    width: auto; /* Let the width be determined by the buttons */
+    justify-content: center; /* Center the arrows together */
   }
 }
